@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="main.css" />
+    <title>Jekpot 777</title>
+  </head>
+  <body>
+    <input type="checkbox" id="spin" />
+
+    <div class="machine">
+      <div class="panel">
+        <div>
+          <div class="win">🎉 YOU WIN! 🎉</div>
+
+          <div class="reels">
+            <div class="reel r1">
+              <h1 class="icon"></h1>
+            </div>
+            <div class="reel r2">
+              <h1 class="icon"></h1>
+            </div>
+            <div class="reel r3">
+              <h1 class="icon"></h1>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="title">Jekpot 777</div>
+        <div class="desc">
+          Ushbu versiya faqat HTML &amp; CSS. Tugma bosilganda vizual "spin"
+          animatsiyasi ishlaydi. Haqiqiy tasodifiy chiqarishni xohlasangiz,
+          menga JS qoʻshishni soʻrang.
+        </div>
+
+        <!-- Spin label toggles the checkbox -->
+        <button class="spin" onclick="spinSlot() ">spin</button>
+        <!-- Win message (CSS tekshiradi agar 3 ta bir xil bo'lsa) -->
+
+        <div
+          style="font-size: 12px; color: #bcd9ff; opacity: 0.9; margin-top: 8px"
+        >
+          Qoʻllanma: har bir reel uchun rasmni tanlang (yoki birini
+          o'zgartiring), so'ng <strong>SPIN</strong> tugmasiga bosing. <br />
+          Eslatma: haqiqiy tasodifiy natija uchun JavaScript kerak —
+          xohlaysizmi, men qo'shib beraymi?
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,307 @@
+ :root {
+     --bg: #0b0f17;
+     --card: #0f1724;
+     --accent: #ffd166;
+     --glass: rgba(255, 255, 255, 0.03);
+     --size: 120px;
+ }
+
+ * {
+     box-sizing: border-box;
+ }
+
+ body {
+     margin: 0;
+     font-family: Inter, Segoe UI, Roboto, system-ui, -apple-system,
+         "Helvetica Neue", Arial;
+     background: linear-gradient(180deg, #071026 0%, #061224 100%);
+     color: #e6eef8;
+     min-height: 100vh;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     padding: 40px;
+ }
+
+ .machine {
+     width: 880px;
+     max-width: 95%;
+     background: linear-gradient(180deg,
+             rgba(255, 255, 255, 0.02),
+             rgba(0, 0, 0, 0.03));
+     border-radius: 18px;
+     padding: 28px;
+     box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+     display: grid;
+     grid-template-columns: 1fr 300px;
+     gap: 20px;
+     align-items: center;
+ }
+
+ /* LEFT: reels */
+ .reels {
+     display: flex;
+     gap: 18px;
+     justify-content: center;
+     align-items: center;
+ }
+
+ .reel {
+     width: var(--size);
+     height: var(--size);
+     background: var(--glass);
+     border-radius: 12px;
+     padding: 10px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     position: relative;
+     overflow: hidden;
+     box-shadow: inset 0 -6px 16px rgba(0, 0, 0, 0.5);
+     transition: transform 0.25s ease;
+ }
+
+ .reel .slot {
+     width: 100%;
+     height: 100%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     font-size: 56px;
+     user-select: none;
+     pointer-events: none;
+ }
+
+ /* Right: controls */
+ .controls {
+     padding: 18px;
+     background: rgba(255, 255, 255, 0.02);
+     border-radius: 12px;
+     display: flex;
+     flex-direction: column;
+     gap: 12px;
+ }
+
+ .title {
+     font-weight: 700;
+     font-size: 20px;
+     color: var(--accent);
+     letter-spacing: 0.6px;
+ }
+
+ .desc {
+     font-size: 13px;
+     color: #cfe6ff;
+     opacity: 0.85;
+ }
+
+ /* Spin button (uses a checkbox to trigger animation) */
+ #spin {
+     display: none;
+ }
+
+ .spin-btn {
+     display: inline-block;
+     margin-top: 8px;
+     background: linear-gradient(180deg, #ffb86b, #ff974d);
+     color: #08111a;
+     font-weight: 700;
+     padding: 12px 18px;
+     border-radius: 10px;
+     text-align: center;
+     cursor: pointer;
+     user-select: none;
+     box-shadow: 0 6px 18px rgba(255, 151, 77, 0.18);
+ }
+
+ /* When spin checked, add quick "spin" animation visual */
+ #spin:checked~.panel .reel {
+     animation: spinAnim 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+ }
+
+ @keyframes spinAnim {
+     0% {
+         transform: translateY(0) rotate(0deg) scale(1);
+     }
+
+     35% {
+         transform: translateY(-8px) rotate(6deg) scale(1.05);
+     }
+
+     70% {
+         transform: translateY(6px) rotate(-4deg) scale(1.02);
+     }
+
+     100% {
+         transform: translateY(0) rotate(0) scale(1);
+     }
+ }
+
+ /* ---------- Hidden radios for selecting which symbol each reel shows ---------- */
+ /* We'll use three symbols: cherry 🍒 , bell 🔔 , seven 7️⃣ (represented as plain text or images) */
+ /* Hidden inputs: they must be siblings so CSS can check combinations */
+ input[type="radio"] {
+     display: none;
+ }
+
+ /* Default shown symbols */
+ .r1 .slot {
+     content: "";
+ }
+
+ /* Show based on checked radio (reel1) */
+
+ #r1-bell:checked~.panel .r1 .slot {
+     content: "";
+ }
+
+ #r1-seven:checked~.panel .r1 .slot {
+     content: "";
+ }
+
+ /* reel2 */
+ #r2-cherry:checked~.panel .r2 .slot {
+     content: "🍒";
+ }
+
+ #r2-bell:checked~.panel .r2 .slot {
+     content: "🔔";
+ }
+
+ #r2-seven:checked~.panel .r2 .slot {
+     content: "7️⃣";
+ }
+
+ /* reel3 */
+ #r3-cherry:checked~.panel .r3 .slot {
+     content: "🍒";
+ }
+
+ #r3-bell:checked~.panel .r3 .slot {
+     content: "🔔";
+ }
+
+ #r3-seven:checked~.panel .r3 .slot {
+     content: "7️⃣";
+ }
+
+ /* CSS `content` on normal elements requires ::before. We'll use ::before to show the emoji dynamically. */
+ .slot::before {
+     content: "🍒";
+     font-size: 56px;
+     display: block;
+     line-height: 1;
+     transform: translateY(0);
+ }
+
+ /* Override via radio checked using sibling combinators */
+ #r1-cherry:checked~.panel .r1 .slot::before {
+     content: "🍒";
+ }
+
+ #r1-bell:checked~.panel .r1 .slot::before {
+     content: "🔔";
+ }
+
+ #r1-seven:checked~.panel .r1 .slot::before {
+     content: "7️⃣";
+ }
+
+ #r2-cherry:checked~.panel .r2 .slot::before {
+     content: "🍒";
+ }
+
+ #r2-bell:checked~.panel .r2 .slot::before {
+     content: "🔔";
+ }
+
+ #r2-seven:checked~.panel .r2 .slot::before {
+     content: "7️⃣";
+ }
+
+ #r3-cherry:checked~.panel .r3 .slot::before {
+     content: "🍒";
+ }
+
+ #r3-bell:checked~.panel .r3 .slot::before {
+     content: "🔔";
+ }
+
+ #r3-seven:checked~.panel .r3 .slot::before {
+     content: "7️⃣";
+ }
+
+ /* Labels that let user choose symbol per reel */
+ .choices {
+     display: flex;
+     gap: 8px;
+     margin-top: 8px;
+     flex-wrap: wrap;
+ }
+
+ .choices label {
+     padding: 8px 10px;
+     border-radius: 8px;
+     background: rgba(255, 255, 255, 0.02);
+     cursor: pointer;
+     font-size: 14px;
+     border: 1px solid rgba(255, 255, 255, 0.03);
+ }
+
+ .choices label:hover {
+     transform: translateY(-3px);
+     transition: all 0.15s ease;
+ }
+
+ /* Win message: hidden by default */
+ .win {
+     margin: 0 auto;
+     width: 50%;
+     margin-bottom: 50px;
+     display: none;
+     margin-top: 12px;
+     padding: 14px;
+     background: linear-gradient(90deg, #00f5a0, #00c2ff);
+     color: #062021;
+     font-weight: 800;
+     border-radius: 10px;
+     text-align: center;
+     box-shadow: 0 8px 26px rgba(0, 194, 255, 0.14);
+ }
+
+
+ /* Detect three-of-a-kind via CSS siblings
+       For each symbol we add a rule: if #r1-<sym> checked AND #r2-<sym> checked AND #r3-<sym> checked -> show .win
+       Note: the order of inputs matters: the three radios must be earlier siblings of .panel/.controls/.win
+    */
+ /* Cherry win */
+ #r1-cherry:checked~#r2-cherry:checked~#r3-cherry:checked~.panel~.controls .win {
+     display: block;
+ }
+
+ /* Bell win */
+ #r1-bell:checked~#r2-bell:checked~#r3-bell:checked~.panel~.controls .win {
+     display: block;
+ }
+
+ /* Seven win */
+ #r1-seven:checked~#r2-seven:checked~#r3-seven:checked~.panel~.controls .win {
+     display: block;
+ }
+
+ /* Small responsive */
+ @media (max-width: 720px) {
+     .machine {
+         grid-template-columns: 1fr;
+         padding: 18px;
+         gap: 14px;
+     }
+
+     .controls {
+         order: 2;
+     }
+
+     .reels {
+         order: 1;
+     }
+ }
